@@ -1,0 +1,27 @@
+﻿@model IEnumerable<MainCategory>
+          @* <li><a href="#">Home</a></li>  *@
+		 @foreach(var temp in Model){
+ <li class="menu-item-has-children">@temp.MainCategoryName
+						 @* <a href="course.html">MainCategories</a>  *@
+						<ul>
+							
+		@foreach(var temp1  in temp.SubCategories)
+		{
+		<li><a asp-action="GetBooks" asp-controller="Home" asp-route-Cid="@temp1.SubCategoryId">@temp1.SubCategoryName</a></li>	
+		}
+
+						</ul>
+					</li>
+		 }
+
+								
+					@* <li class="menu-item-has-children"> *@
+					@* 	<a href="#">Pages</a>
+						<ul>
+							<li><a href="team.html">Instructor</a></li>
+							<li><a href="event.html">Event</a></li>
+							<li><a href="pricing.html">Pricing Plan</a></li>
+						</ul>
+					</li> *@
+
+					<li><a href="contact.html">Contact</a></li>

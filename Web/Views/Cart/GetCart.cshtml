@@ -1,0 +1,70 @@
+﻿
+@model IEnumerable<Cart>
+<div class="container">
+<div class="row">
+<div class="col-md-12">
+	<br/>
+			<br />
+	<br/>
+<h2>User Cart :@Context.Session.GetString("UserName")</h2>
+<br />
+			<br />
+<div class="text-info">
+	@TempData["Message"]
+</div>
+			<table class="table table-bordered">
+				<thead class="bg-info">
+		<tr>
+			<th>Serial No</th>
+			<th>Book Name</th>
+			<th>Book Photo</th>
+			<th>Qty</th>
+			<th>Price</th>
+			<th>Amount</th>
+               <th>Actions</th>
+		</tr>
+	</thead>
+	<tbody>
+						@{
+							int srno = 1;
+							decimal amount = 0,
+							totalamount = 0;
+						}
+					@foreach(var temp in Model)
+					{
+							amount = temp.Qty * temp.Price;
+							totalamount += amount;
+							<tr>
+							<td>@srno</td>
+							<td>@temp.Book.BookTitle</td>
+							<td><img src="@temp.Book.FilePath" width="80" height="50" /></td>
+							<td>@temp.Qty</td>
+							<td>@temp.Price</td>
+                            <td>@amount</td>
+							<td>
+<a asp-route-cartid="@temp.CartId"  asp-controller="Cart" asp-action="DeleteCart"class="btn btn-danger">Delete</a>
+</td>
+						</tr>
+							srno++;
+						}
+					<tr class="bg-info">
+                         <td colspan="5">Total:</td>
+                         <td>@totalamount</td>
+					  </tr>
+					  <tr>
+						  <td colspan="6">
+							<form asp-action="MakePayment" asp-controller="Cart">
+								<b>Payment Mode:</b><select name="PaymentMode" asp-items="@Html.GetEnumSelectList<PaymentModeEnum>()"></select>
+								<input type="submit" value="MakePayment" class="btn btn-success"/>
+							</form>
+						  </td>
+					  </tr>
+				</tbody>
+</table>
+
+
+
+</div>
+</div>
+</div>
+

@@ -1,0 +1,53 @@
+﻿@model RegistrationDto
+<!-- START LOGIN AND REGISTER -->
+<section class="login_register section-padding">
+	<form asp-action="Register"method="post" asp-controller="ManageUsers">
+		<div class="text-danger" asp-validation-summary="ModelOnly"></div>
+	<div class="container">
+		<div class="row">
+			<div class="col-lg-6 offset-lg-3 col-xs-12">
+				<div class="register">
+					<h4 class="login_register_title">Create a new account:</h4>
+					<div class="form-group">
+						<label for="">First Name</label>
+						<input type="text" class=" form-control" asp-for="FirstName"/>
+                        <span asp-validation-for="FirstName" class="text-danger"></span>
+					</div>
+					<div class="form-group">
+						<label for="">Last Name</label>
+						<input type="text"  class=" form-control" asp-for="LastName"/>
+						<span asp-validation-for="LastName" class="text-danger"></span>
+
+					</div>
+					<div class="form-group">
+						<label for="">Email Address</label>
+						<input type="email"  class="form-control" asp-for="EmailId"/>
+						<span asp-validation-for="EmailId" class="text-danger"></span>
+					</div>
+					<div class="form-group">
+						<label for="">MobileNo</label>
+						<input type="text" class="form-control" asp-for="MobileNo" />
+						<span asp-validation-for="MobileNo" class="text-danger"></span>
+					</div>
+					<div class="form-group">
+						<label for="">Password</label>
+						<input type="password"class="form-control" asp-for="Password"/>
+						<span asp-validation-for="Password" class="text-danger"></span>
+					</div>
+					<div class="form-group">
+						<label for=""> Confirm Password</label>
+						<input type="password" class="form-control" asp-for="ConfirmPassword" />
+						<span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+					</div>
+
+					<div class="form-group col-lg-12">
+						<button class="btn_one" type="submit" name="submit">Signup Now</button>
+					</div>
+					<p>Already have an account? <a asp-action="SignIn" asp-controller="ManageUsers">Login</a></p>
+				</div>
+			</div><!--- END COL -->
+		</div><!--- END ROW -->
+	</div><!--- END CONTAINER -->
+	</form>
+</section>
+<!-- END LOGIN AND REGISTER -->

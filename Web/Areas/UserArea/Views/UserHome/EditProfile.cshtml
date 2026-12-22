@@ -1,0 +1,79 @@
+﻿@model UserProfileDto
+<div class="card">
+	<div class="card-header">
+	</div>
+	<div class="card-body">
+
+		<div id="contact" class="contact_area section-padding">
+			<div class="container">
+				<div class="row">
+					<div class="col-lg-7 col-sm-12 col-xs-12 wow fadeInUp" data-wow-duration="1s" data-wow-delay="0.2s" data-wow-offset="0">
+						<div class="contact" ,"mb-4">
+							@* <div class="alert alert-primary" role="alert"><strong>Info:</strong>  @TempData["Message"]</div> *@
+							@* <div class="alert alert-success" role="alert"><strong></strong> @TempData["Message"]</div> *@
+							
+								<div class="alert alert-success alert-dismissible fade show">
+									@TempData["Message"]
+									<button type="button" class="btn-close"
+											data-bs-dismiss="alert"></button>
+								</div>
+							
+							<form class="form" method="Post" asp-action="EditProfile" style="border: 2px solid #212529;padding: 25px;border-radius: 10px;margin: 20px;">
+								<div class="row">
+									<div class="form-group col-md-6">
+										<div class="mb-4">
+											<label>Store Name</label>
+											<span class="bg-info">@Model.FirstName</span>
+										</div>
+
+										 <div class="mb-4">
+											<label>Store Name</label>
+											<span class="bg-info">@Model.LastName</span>
+										</div>
+
+										<div class="mb-4">
+											<label>Email Address</label>
+											<span class="bg-info">@Model.EmailId</span>
+										</div>
+										<div class="mb-4">
+											<label>Address</label>
+											<textarea class="form-control" asp-for="Address"></textarea>
+											<span class="text-danger" asp-validation-for="Address"></span>
+										</div>
+
+										<div class="mb-4">
+											<label>Mobile No</label>
+											<input class="form-control" asp-for="MobileNo" />
+											<span class="text-danger" asp-validation-for="MobileNo"></span>
+										</div>
+										<div class="mb-4">
+											<label>Website Url</label>
+											<input class="form-control" asp-for="Occuption" />
+											<span class="text-danger" asp-validation-for="Occuption"></span>
+										</div>
+										<div>
+											<label>Gender</label>
+											<select asp-for="Gender" asp-items="Html.GetEnumSelectList<GenderEnum>()">
+											</select>
+											<span class="text-danger" asp-validation-for="Gender"></span>
+										</div>
+										<div class="row">
+											<div class="form-group col-md-12 text-center">
+												<button type="submit" class="btn" style="background-color:#212529;color:white;border:2px solid #212529;padding:10px 30px;font-weight:bold;border-radius:5px;">Submit</button>
+												<button type="reset" class="btn" style="background-color:#212529;color:white;border:2px solid #212529;padding:10px 30px;font-weight:bold;border-radius:5px;">Reset</button>
+
+											</div>
+										</div>
+									</div>
+								</div>
+							</form>
+						</div>
+
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+				

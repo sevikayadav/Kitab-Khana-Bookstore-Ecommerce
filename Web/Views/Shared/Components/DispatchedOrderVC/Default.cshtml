@@ -1,0 +1,91 @@
+﻿@* @model OrderDispatch *@
+@model IEnumerable<Order>
+<h4>New Order</h4>
+<section class="panel"
+         style="grid-column: 1 / -1; width: 100%;">
+
+    <div class="panel-header">
+
+        <div>
+            <h2 class="h5 mb-1 section-title">
+                <i class="bi bi-table" aria-hidden="true"></i>
+                <span>Order Details</span>
+            </h2>
+
+            <p class="text-muted mb-0">
+                Searchable responsive table for orders and customer data.
+            </p>
+        </div>
+
+        <input class="form-control form-control-sm table-search"
+               type="search"
+               placeholder="Search orders"
+               data-table-search="ordersTable"
+               aria-label="Search orders">
+
+    </div>
+
+
+    <div class="table-responsive">
+
+        <table class="table align-middle mb-0"
+               id="ordersTable"
+               data-searchable-table>
+
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Order Date</th>
+                    <th>User Name</th>
+                    <th>Is Paid</th>
+                    <th class="text-end">Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @foreach (var temp in Model)
+                {
+                    <tr>
+                        <td class="fw-semibold">
+                            @temp.OrderId
+                        </td>
+
+                        <td>
+                            @temp.OrderDate
+                        </td>
+
+                        <td>
+
+                            @temp.User.FullName
+
+                        </td>
+
+                        @if (temp.IsPaid)
+                        {
+                            <td class="text-success">Paid</td>
+                        }
+                        else
+                        {
+                            <td class="text-danger">Not Paid</td>
+                        }
+
+                        <td class="text-end">
+                            <a class="btn btn-info"
+                               asp-route-orderid="@temp.OrderId"
+                               asp-action="DispatchDetails"
+                               asp-controller="Orders">
+                                View 
+                            </a>
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>

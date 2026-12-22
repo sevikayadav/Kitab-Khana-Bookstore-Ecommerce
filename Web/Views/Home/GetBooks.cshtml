@@ -1,0 +1,215 @@
+﻿								
+@model IEnumerable<Book>
+
+<div class="best-course section-padding">
+	<div class="container">
+		<div class="container">
+                <div class="col.md-12">
+                @TempData["Message"]
+            </div>
+</div>
+
+		<div class="section-title">
+			<h4>Popular Books</h4>
+			<h1>Choose Our Books</h1>
+		</div>
+
+		<div class="row  wow fadeIn">
+
+			<!-- Sidebar -->
+			<div class="col-lg-3 col-md-4 col-12 mb-4">
+				@await Component.InvokeAsync("SideBarVC")
+			</div>
+
+			<!-- Books Section -->
+			<div class="col-lg-9 col-md-8 col-12">
+
+				<!-- Sorting and Pagination Toolbar -->
+				<div class="mens-toolbar mb-4">
+
+					<div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+						<div class="sort">
+							<div class="sort-by">
+								<label>Sort By</label>
+
+								<select class="form-select">
+									<option value="">Popularity</option>
+									<option value="high">Price : High to Low</option>
+									<option value="low">Price : Low to High</option>
+								</select>
+							</div>
+						</div>
+
+						<div class="pager">
+							<div class="limiter">
+								<label>Show</label>
+
+								<select class="form-select">
+									<option value="9" selected>9</option>
+									<option value="15">15</option>
+									<option value="30">30</option>
+								</select>
+
+								per page
+							</div>
+						</div>
+
+					</div>
+
+				</div>
+
+				<!-- Book Cards -->
+				<div class="row g-4">
+
+					@foreach (var temp in Model)
+					{
+						<div class="col-xl-4 col-lg-6 col-md-6 col-12">
+
+							<div class="course-item d-flex h-100">
+
+								<!-- Normal Card -->
+								<div class="course-inner">
+
+									<div class="course-img">
+
+										<img src="@temp.FilePath" alt="@temp.BookTitle">
+
+										<div class="course-price">
+											Rs.@temp.Price
+										</div>
+
+									</div>
+
+									<div class="course-content">
+
+										<div class="ccategory">
+											<a href="#">
+												@temp.BookTitle
+											</a>
+										</div>
+
+										<h3>
+											<a href="#">@temp.desc</a>
+										</h3>
+
+										<div class="crating">
+
+											<i class="fa-solid fa-star"></i>
+											<i class="fa-solid fa-star"></i>
+											<i class="fa-solid fa-star"></i>
+											<i class="fa-solid fa-star"></i>
+											<i class="fa-solid fa-star"></i>
+
+											<span>5.0 / 28 Rating</span>
+
+										</div>
+
+										<div class="cmeta">
+
+											<span>
+												<svg fill="none" viewBox="0 0 20 20">
+													<path stroke="#2c7aff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+														  d="M14.376 6.25H3.126a.625.625 0 00-.626.625v8.75c0 .345.28.625.625.625h11.25c.346 0 .626-.28.626-.625v-8.75a.625.625 0 00-.625-.625z" />
+													<path stroke="#2c7aff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+														  d="M5 3.75h11.875a.625.625 0 01.625.625v9.375" />
+												</svg>
+
+												25 Lessons
+											</span>
+
+											<span class="cmtime">
+												<svg fill="none" viewBox="0 0 20 20">
+													<path stroke="#2c7aff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+														  d="M10 5.625V10h4.375" />
+													<path stroke="#2c7aff" stroke-miterlimit="10" stroke-width="1.5"
+														  d="M10 16.875a6.875 6.875 0 100-13.75 6.875 6.875 0 000 13.75z" />
+													<path stroke="#2c7aff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+														  d="M15.303 2.045l2.652 2.652M2.045 4.697l2.652-2.652" />
+												</svg>
+
+												8 Hours
+											</span>
+
+										</div>
+
+									</div>
+								</div>
+
+								<!-- Hover Card -->
+								<div class="course-hover align-self-center">
+
+									<div class="chover_content">
+
+										<div class="ccategory">
+											<a href="#">@temp.BookTitle</a>
+										</div>
+
+										<h3>
+											<a href="#">@temp.BookTitle</a>
+										</h3>
+
+										<div class="hcourse-price">
+											Rs. @temp.Price
+										</div>
+
+										<p>
+											@temp.desc
+										</p>
+
+										<div class="hcmeta">
+
+											<span>
+												<img src="~/frontendassets/assets/images/all-img/avator.png" alt="img">
+
+												<a href="#">
+													@(temp.Author.AuthorName)
+												</a>
+											</span>
+
+											<span>
+												<i class="fa-solid fa-star"></i>
+												5.0 (2k)
+											</span>
+
+										</div>
+
+										<div class="text-center">
+											<a href="#" class="cta">
+												<span>Enroll Now</span>
+
+												<svg width="13px" height="10px" viewBox="0 0 13 10">
+													<path d="M1,5 L11,5"></path>
+													<polyline points="8 1 12 5 8 9"></polyline>
+												</svg>
+											</a>
+										</div>
+
+										<div class="text-center btn btn-primary">
+											<a asp-action="AddtoCart" asp-controller="Cart"asp-route-bookid="@temp.BookId" class="cta">
+												<span>Add To Cart</span>
+
+												<svg width="13px" height="10px" viewBox="0 0 13 10">
+													<path d="M1,5 L11,5"></path>
+													<polyline points="8 1 12 5 8 9"></polyline>
+												</svg>
+											</a>
+										</div>
+
+									</div>
+
+								</div>
+
+							</div>
+
+						</div>
+					}
+
+				</div>
+
+			</div>
+
+		</div>
+
+	</div>
+</div>

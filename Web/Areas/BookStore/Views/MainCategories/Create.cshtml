@@ -1,0 +1,37 @@
+﻿@model  MainCategory
+<div class="card">
+	<div class="card-header">
+	
+	</div>
+	<div class="card-body">
+		<div class="text-danger">
+			@TempData["Message"]
+		</div>
+           
+		<div id="contact" class="contact_area section-padding">
+		<div class="container">			
+			<div class="row">					
+				<div class="col-lg-7 col-sm-12 col-xs-12 wow fadeInUp" data-wow-duration="1s" data-wow-delay="0.2s" data-wow-offset="0">
+				
+						<div class="contact">
+						
+							<form class="form" method="Post" asp-action="Create" style="border: 2px solid #212529;padding: 25px;border-radius: 10px;margin: 20px;">
+							<div class="row">
+								<div class="form-group col-md-6">
+									<label>Main Category Name</label>
+									 <input class="form-control" asp-for="MainCategoryName"/>
+									 <sapn class="text-danger" asp-validation-for="MainCategory"></sapn>
+                                       	<div class="row">
+											<div class="form-group col-md-12 text-center" >
+												<button type="submit"class="btn"style="background-color:#212529;color:white;border:2px solid #212529;padding:10px 30px;font-weight:bold;border-radius:5px;">Submit</button>
+												<button type="reset" class="btn" style="background-color:#212529;color:white;border:2px solid #212529;padding:10px 30px;font-weight:bold;border-radius:5px;">Reset</button>
+
+											</div>
+										</div>
+								</div>
+							</div>
+						</form>
+						</div>
+
+	</div>
+</div>

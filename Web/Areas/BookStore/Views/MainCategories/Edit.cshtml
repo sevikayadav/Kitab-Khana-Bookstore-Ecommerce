@@ -1,0 +1,71 @@
+﻿@model MainCategory
+<div class="card">
+	<div class="card-header">
+	</div>
+	<div class="card-body">
+		<div class="text-danger">
+			@TempData["Message"]
+		</div>
+
+		<div id="contact" class="contact_area section-padding">
+			<div class="container">
+				<div class="row">
+					<div class="col-lg-7 col-sm-12 col-xs-12 wow fadeInUp" data-wow-duration="1s" data-wow-delay="0.2s" data-wow-offset="0">
+						@* <div class="section-title-two">
+						<h2>Send your message.</h2>
+					</div>							 *@
+						<div class="contact">
+							<form class="form" method="Post" asp-action="Edit">
+								<input type="hidden" asp-for="MainCategoryId"/>
+								<div class="row">
+									<div class="form-group col-md-6">
+										<label>Main Category Name</label>
+										<input class="form-control" asp-for="MainCategoryName" />
+										<sapn class="text-danger" asp-validation-for="MainCategory"></sapn>
+										@*@<div class="text-center">
+										<button type="submit" class="btn btn-primary">Save</button>
+										</div> *@
+										<div class="row">
+											<div class="form-group col-md-12 text-center" style="margin:20px""padding:20px;">
+												<button type="submit" class="btn btn-primary">Edit</button>
+											</div>
+										</div>
+										@* class="section-title-two" *@
+										@* </div> *@
+										@* <div class="form-group col-md-6">
+									<input type="email" name="email" class="form-control" required="required" placeholder="Your Email">
+								</div>
+								<div class="form-group col-md-12">
+									<input type="text" name="subject" class="form-control" required="required" placeholder="Your Subject">
+								</div>
+								<div class="form-group col-md-12">
+									<textarea rows="6" name="message" class="form-control" required="required" placeholder="Your Message"></textarea> *@
+										@* </div>
+									<div class="section-title-two">
+									<button type="submit" class="btn btn-primary"/>
+									<button type="reset" class="btn btn-secondary"/>
+								</div> *@
+										
+										@* <div class="col-md-12 text-center">
+									<a href="#" class="cta"><span>Send Message</span>
+									  <svg width="13px" height="10px" viewBox="0 0 13 10">
+										<path d="M1,5 L11,5"></path>
+										<polyline points="8 1 12 5 8 9"></polyline>
+									  </svg>
+									</a>
+								</div> *@
+							
+									</form>
+									@* 				</div>
+				</div><!-- END COL  -->
+				<div class="col-lg-5 col-sm-12 col-xs-12 wow fadeInUp" data-wow-duration="1s" data-wow-delay="0.2s" data-wow-offset="0">		<div class="map">
+						<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3023.957183635167!2d-74.00402768559431!3d40.71895904512855!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c2598a1316e7a7%3A0x47bb20eb6074b3f0!2sNew%20Work%20City%20-%20(CLOSED)!5e0!3m2!1sbn!2sbd!4v1600305497356!5m2!1sbn!2sbd" style="border:0;" allowfullscreen="" aria-hidden="false" tabindex="0"></iframe>
+					</div>					
+				</div><!-- END COL  -->				
+			</div><!-- END ROW -->				
+		</div><!--- END CONTAINER -->
+	</div>
+				</div> *@
+
+								</div>
+							</div>

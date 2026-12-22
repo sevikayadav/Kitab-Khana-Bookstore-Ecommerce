@@ -1,0 +1,166 @@
+﻿@* @model IEnumerable<MainCategory>
+<div class="block block-layered-nav">
+	<div class="block-title">
+		<strong><span>Shop By</span></strong>
+	</div>
+	<div class="block-content">
+
+		<dl id="narrow-by-list">
+			<dt>
+				<dd>
+					<a class="btn btn-success" asp-action="GetProducts" asp-controller="Home" asp-route-cid="0"> All </a>
+				</dd>
+			</dt>
+			@foreach(var temp in Model)
+			{
+			<dt class="odd">@temp.MainCategoryName</dt>
+				<dd class="odd">
+					<ol>
+						@foreach (var temp1 in temp.SubCategories)
+						{
+							<li>
+								<a asp-action="GetProducts" asp-controller="Home" asp-route-cid="@temp1.SubCategoryId">@temp1.SubCategoryName</a>
+								
+							</li>
+						}
+
+				</ol>
+			</dd>
+		    }
+		</dl>
+
+	</div>
+</div> *@
+
+
+@* @model IEnumerable<MainCategory>
+
+<div class="block block-layered-nav">
+
+    <div class="block-title">
+        <strong>
+            <span>Shop By</span>
+        </strong>
+    </div>
+
+    <div class="block-content">
+
+        <dl id="narrow-by-list">
+
+            <!-- All Books -->
+            <dd>
+                <a class="btn btn-success"
+                   asp-action="GetProducts"
+                   asp-controller="Home"
+                   asp-route-cid="0">
+                    All
+                </a>
+            </dd>
+
+            <!-- Main Categories -->
+            @foreach (var temp in Model)
+            {
+                <dt class="odd">
+                    @temp.MainCategoryName
+                </dt>
+
+                <!-- Sub Categories -->
+                <dd class="odd">
+
+                    <ol>
+                        @foreach (var temp1 in temp.SubCategories)
+                        {
+                            <li>
+                                <a asp-action="GetBooks"
+                                   asp-controller="Home"
+                                   asp-route-cid="@temp1.SubCategoryId">
+
+                                    @temp1.SubCategoryName
+
+                                </a>
+                            </li>
+                        }
+                    </ol>
+
+                </dd>
+            }
+
+        </dl>
+
+    </div>
+
+</div> *@
+
+@model IEnumerable<MainCategory>
+
+<div class="block block-layered-nav"
+     style="width:100%; background:#fff; border:1px solid #eee; padding:20px; margin-bottom:25px;">
+
+    <!-- Sidebar Title -->
+    <div class="block-title"
+         style="padding-bottom:15px; margin-bottom:15px; border-bottom:1px solid #eee;">
+
+        <strong style="font-size:20px; font-weight:600; color:#222;">
+            <span>Shop By</span>
+        </strong>
+
+    </div>
+
+    <div class="block-content">
+
+        <dl id="narrow-by-list" style="margin:0; padding:0;">
+
+            <!-- All Books -->
+            <dd style="margin:0 0 15px 0;">
+
+                <a class="btn btn-success"
+                   style="display:inline-block; background:#2c7aff; border:1px solid #2c7aff; color:#fff; padding:8px 22px; border-radius:4px; text-decoration:none; font-size:14px;"
+                   asp-action="GetBooks"
+                   asp-controller="Home"
+                   asp-route-cid="">
+                    All
+                </a>
+
+            </dd>
+
+            <!-- Main Categories -->
+            @foreach (var temp in Model)
+            {
+                <dt class="odd"
+                    style="font-size:16px; font-weight:600; color:#222; padding:10px 0; margin:10px 0 5px; border-bottom:1px solid #eee;">
+
+                    @temp.MainCategoryName
+
+                </dt>
+
+                <!-- Sub Categories -->
+                <dd class="odd" style="margin:0; padding:5px 0 10px;">
+
+                    <ol style="list-style:none; margin:0; padding:0 0 0 12px;">
+
+                        @foreach (var temp1 in temp.SubCategories)
+                        {
+                            <li style="margin-bottom:8px;">
+
+                                <a asp-action="GetBooks"
+                                   asp-controller="Home"
+                                   asp-route-cid="@temp1.SubCategoryId"
+                                   style="display:block; color:#666; font-size:14px; text-decoration:none; padding:5px 8px;">
+
+                                    @temp1.SubCategoryName
+
+                                </a>
+
+                            </li>
+                        }
+
+                    </ol>
+
+                </dd>
+            }
+
+        </dl>
+
+    </div>
+
+</div>

@@ -1,0 +1,120 @@
+﻿@model Book
+<div class="card">
+	<div class="card-header">
+	</div>
+	<div class="card-body">
+		<div class="text-danger">
+			@TempData["Message"]
+		</div>
+
+		<div id="contact" class="contact_area section-padding">
+			<div class="container">
+				<div class="row">
+					<div class="col-lg-7 col-sm-12 col-xs-12 wow fadeInUp" data-wow-duration="1s" data-wow-delay="0.2s" data-wow-offset="0">
+
+						<div class="contact">
+
+							<form class="form" method="Post" enctype="multipart/form-data" asp-action="Edit" style="border: 2px solid #212529;padding: 25px;border-radius: 10px;margin: 20px;">
+								<input type="hidden" asp-for="BookId" />
+								<div class="row">
+									<div class="form-group col-md-6">
+										<label>Book Title</label>
+										<input class="form-control" asp-for="BookTitle" />
+										<span class="text-danger" asp-validation-for="BookTitle"></span>
+
+									
+
+										<label>Description</label>
+										<textarea class="form-control" asp-for="desc"></textarea>
+										<span class="text-danger" asp-validation-for="desc"></span>
+
+										<label>Price</label>
+										<input class="form-control" asp-for="Price" />
+										<span class="text-danger" asp-validation-for="Price"></span>
+
+										<div class="row">
+											<div class="col-5">
+												<label class="form-label">Current Photo</label>
+												<img src="@Model.FilePath" width="100" height="100" />
+												<input type="hidden" class="form-control" asp-for="FilePath" />
+											</div>
+										</div>
+										<div class="row">
+											<div>
+												<label class="form-label">Select File</label>
+												<input type="file" class="form-control" asp-for="File" />
+												<span class="text-danger" asp-validation-for="File"></span>
+											</div>
+
+										<div class="col-md-8">
+											<label class="form-label text-nowrap">Select Main Category</label>
+											<select class="form-control" id="MainCategoryId" asp-items="@ViewBag.MainCategories">
+												<option value="0">Select</option>
+											</select>
+										
+										</div>
+
+
+										<div class="col-md-8">
+											<label class="form-label text-nowrap">Select Sub Category</label>
+											<select class="form-control" asp-for="SubCategoryId" asp-items="@ViewBag.SubCategories">
+												<option value="0">Select</option>
+											</select>
+											<span class="text-danger" asp-validation-for="SubCategoryId"></span>
+										</div>
+
+										<div class="col-md-8">
+											<label class="form-label text-nowrap">Select Author</label>
+
+											<select class="form-control"
+													asp-for="AuthorId" asp-items="@ViewBag.Authors">
+												<option value="0">Select</option>
+											</select>
+
+											<span class="text-danger"
+												  asp-validation-for="AuthorId"></span>
+										</div>
+
+										<div class="row">
+											<div class="form-group col-md-12 text-center">
+												<button type="submit" class="btn" style="background-color:#212529;color:white;border:2px solid #212529;padding:10px 30px;font-weight:bold;border-radius:5px;">Submit</button>
+												<button type="reset" class="btn" style="background-color:#212529;color:white;border:2px solid #212529;padding:10px 30px;font-weight:bold;border-radius:5px;">Reset</button>
+
+											</div>
+										</div>
+
+
+									</div>
+								</div>
+							</form>
+
+						</div>
+
+					</div>
+				</div>
+				<script src="~/jquery/jquery.min.js"></script>
+				<script type="text/javascript">
+													   $(function () {
+													 $("#MainCategoryId").change(function(){
+													var mcatid=$(this).val();
+													$.ajax({
+													url:'/CommonAjax/GetSubCategories/'+ mcatid,
+													 type:'Get',
+													  contentType:"application/json",
+													   success:function(result){
+
+														  // alert(JSON.stringify(result));
+													 $("#SubCategoryId").empty();
+														   $.each(result,function(index,item){
+															// alert(item);
+															 var opt=`<option value=${item.subCategoryId}>${item.subCategoryName}</option>`
+														   $("#SubCategoryId").append(opt);
+														   });
+													   },
+														error:function(err){
+															alert(JSON.stringify(err));
+														 }
+														 });
+													   });
+									});
+				</script>
